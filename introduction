@@ -1,0 +1,152 @@
+COMPTE RENDU – TP N° 2
+Introduction aux scripts Bash et à l’analyse des données environnementales avec Python
+Module : Logiciels libres et Open Source | Master 1 Environnement
+
+Nom et prénom : meliani yahya/negrach zineb hadjer   Groupe : 01
+Date : 02/12/2026
+
+Introduction
+Ce TP a pour objectif de découvrir l’automatisation avec Bash sous Windows à l’aide de Git Bash, puis d’utiliser Python et ses bibliothèques NumPy, Pandas et Seaborn pour explorer et analyser un jeu de données environnementales relatif à la qualité de l’air. Les données comprennent 12 observations réparties sur trois stations et quatre mois.
+Partie A – Scripts Bash et automatisation
+
+Exercice 1 : Découverte de Bash et Git Bash
+Bash est un interpréteur de commandes qui permet d’exécuter des instructions et de les regrouper dans des scripts. Git Bash fournit un environnement de type Unix sous Windows.
+Les commandes pwd, ls, cd, mkdir, touch, cp, mv, rm, clear et cat servent respectivement à afficher le répertoire courant, lister les éléments, changer de dossier, créer un dossier, créer un fichier vide, copier, déplacer ou renommer, supprimer, nettoyer le terminal et afficher le contenu d’un fichier.
+
+Commandes utilisées pour préparer le projet :
+pwd
+mkdir TP_Environnement
+cd TP_Environnement
+mkdir data scripts results
+touch data/test.txt
+ls
+
+Intérêt : Bash permet de répéter rapidement une série d’opérations, de réduire les manipulations manuelles, de limiter les erreurs et de reproduire exactement la même organisation de fichiers. Il est particulièrement utile pour automatiser des traitements répétitifs.
+
+Exercice 2 : Création et exécution d’un script Bash
+Un script Bash est un fichier texte (généralement .sh) contenant plusieurs commandes exécutées dans l’ordre. Le fichier preparation.sh fourni affiche les informations du laboratoire (champ à compléter), la date et l’heure, crée les dossiers data, results et backup, puis affiche le contenu du répertoire.
+Exécution depuis le dossier scripts : bash preparation.sh
+Différence : une commande saisie directement dans le terminal réalise une action ponctuelle. Un script enregistre plusieurs commandes dans un fichier réutilisable et exécutable en une seule instruction.
+
+Exercice 3 : Automatisation d’un programme Python
+Le script analyse_simple.sh lance le programme analyse.py à l’aide de la commande python. Bash joue ici le rôle d’orchestrateur : il démarre Python, attend la fin du programme puis affiche un message final.
+Application en laboratoire : un script peut lancer chaque soir un programme qui lit les mesures des capteurs, calcule des indicateurs de pollution et enregistre automatiquement un rapport.
+Partie B – Python et bibliothèques scientifiques
+
+Exercice 4 : Préparation de l’environnement Python
+Une bibliothèque Python est un ensemble de modules et de fonctions réutilisables. L’instruction import permet de rendre ces outils accessibles dans le programme. Python est le langage généraliste, tandis que NumPy est une bibliothèque spécialisée dans le calcul numérique. Pandas facilite la lecture, l’organisation et l’analyse de tableaux de données. Seaborn permet de produire des graphiques statistiques.
+Installation : python -m pip install numpy pandas seaborn matplotlib
+Vérification : python -c "import numpy, pandas, seaborn; print('Installation réussie')"
+
+Exercice 5 : Exploration du jeu de données avec Pandas
+Le fichier qualite_air.csv contient 12 lignes et 6 colonnes : Station, Mois, Temperature, Humidite, PM25 et PM10.
+Variables quantitatives : Temperature, Humidite, PM25 et PM10.
+Variables qualitatives : Station et Mois.
+Température maximale : 26 °C.
+Concentration maximale de PM2.5 : 32 µg/m³.
+Valeurs manquantes : aucune (0 dans toutes les colonnes).
+Pandas permet de lire directement le fichier CSV, d’afficher les premières lignes, de connaître les dimensions et les types des colonnes, de calculer des statistiques descriptives et de détecter les valeurs manquantes.
+
+Exercice 6 : Calculs scientifiques avec NumPy
+Les mesures PM2.5 converties en tableau NumPy sont : [12, 16, 21, 18, 10, 13, 18, 22, 20, 25, 28, 32].
+Moyenne : 19.58 µg/m³.
+Minimum : 10 µg/m³.
+Maximum : 32 µg/m³.
+Écart-type de population (np.std, ddof=0) : 6.28 µg/m³.
+Un tableau NumPy (array) est une structure adaptée aux calculs numériques, généralement homogène en type et efficace pour les opérations vectorisées. Une liste Python est plus générale et peut contenir des types différents. L’écart-type mesure la dispersion des valeurs autour de leur moyenne. Ces indicateurs permettent de résumer les mesures et de comparer les niveaux et la variabilité de pollution.
+
+Exercice 7 : Visualisation avec Seaborn
+A. Histogramme
+L’histogramme regroupe les concentrations PM2.5 en six classes et montre leur fréquence. Dans le graphique obtenu, les deux classes [10 ; 13,7[ et [17,3 ; 21[ sont les plus représentées, avec trois observations chacune.
+
+B. Diagramme en boîte (boxplot)
+La station C présente les concentrations les plus élevées : ses valeurs vont de 20 à 32 µg/m³. D’après la largeur de la boîte (écart interquartile), la station B présente la plus grande dispersion centrale. En revanche, les étendues sont de 9 µg/m³ pour A, 12 µg/m³ pour B et 12 µg/m³ pour C : B et C ont donc la plus grande étendue, à égalité. Le boxplot permet de comparer la médiane, la dispersion interquartile et les valeurs atypiques entre stations.
+
+C. Nuage de points
+Le nuage de points suggère une tendance globalement positive mais les points restent dispersés. On ne peut pas conclure que la température provoque l’augmentation des PM2.5 : une association statistique ne démontre pas une causalité et d’autres facteurs peuvent intervenir.
+
+Exercice 8 : Corrélation et régression linéaire
+Le coefficient de corrélation de Pearson entre la température et PM2.5 est r = 0.3892. Il indique une corrélation linéaire positive faible à modérée dans cet échantillon.
+La régression obtenue est : PM2.5 = 0.8684 × Température + 0.9123.
+Coefficient a (pente) : 0.8684. Pour une augmentation de 1 °C, le modèle associe en moyenne une hausse estimée d’environ 0.87 µg/m³ de PM2.5.
+Coefficient b (ordonnée à l’origine) : 0.9123. C’est la valeur théorique estimée de PM2.5 lorsque la température vaut 0 °C.
+Estimation pour 25 °C : 22.62 µg/m³.
+La corrélation ne prouve pas une relation de cause à effet. D’autres variables peuvent influencer les PM2.5 : vitesse et direction du vent, précipitations, pression atmosphérique, humidité, trafic routier, activités industrielles, chauffage et saison.
+Limite scientifique : le modèle repose sur seulement 12 observations. Il est exploratoire et pédagogique, et ne constitue pas un modèle prédictif fiable
+Partie C – Mini-projet : automatisation complète
+
+Exercice 9 : Workflow Bash et Python
+Le script analyse.sh crée le dossier results si nécessaire, lance exploration.py, puis affiche les fichiers produits. Le programme Python lit le CSV, calcule les statistiques et la régression, enregistre resultats.txt et génère quatre graphiques PNG.
+Pour exécuter le workflow, ouvrir Git Bash dans le dossier scripts puis lancer : bash analyse.sh
+L’association des deux outils est complémentaire : Bash automatise l’enchaînement des tâches et la gestion des dossiers, tandis que Python réalise le traitement scientifique et les visualisations.
+
+Questions de synthèse
+1. Différence entre Bash et Python : Bash est principalement utilisé pour automatiser des commandes et organiser l’exécution de programmes. Python est un langage de programmation polyvalent adapté au traitement des données, aux calculs et à la modélisation.
+2. Rôle de NumPy : NumPy fournit des tableaux numériques et des fonctions efficaces pour les calculs mathématiques et statistiques.
+3. Intérêt de Pandas : Pandas lit et traite facilement les fichiers tabulaires (CSV), filtre les données, gère les valeurs manquantes et calcule des statistiques.
+4. Histogramme et boxplot : L’histogramme représente la distribution des valeurs par classes de fréquence. Le boxplot résume la distribution à l’aide de la médiane, des quartiles, de la dispersion et des valeurs atypiques.
+5. Matrice de corrélation : Elle mesure les relations linéaires entre plusieurs variables numériques et aide à repérer les associations.
+6. Utilité de la régression linéaire : Elle ajuste une droite afin de décrire une relation linéaire et d’effectuer des estimations dans le domaine des données observées, avec prudence.
+7. Association Bash–Python : Bash peut préparer les dossiers, lancer les scripts Python et organiser les sorties. Python effectue les calculs, l’analyse et les graphiques.
+8. Logiciels libres et Open Source : Ils favorisent l’accès aux outils, la transparence, la reproductibilité, la collaboration scientifique et la personnalisation des méthodes, tout en réduisant la dépendance à des licences propriétaires.
+
+Conclusion
+Ce TP a permis de mettre en place une chaîne simple d’analyse environnementale associant Bash et Python. Pandas a servi à explorer les données, NumPy à calculer les indicateurs et la régression, et Seaborn à visualiser les résultats. Les données montrent des concentrations PM2.5 plus élevées à la station C. La relation entre température et PM2.5 est positive mais limitée (r ≈ 0,39) et ne permet pas d’établir un lien de causalité. L’effectif réduit impose de considérer ces résultats comme exploratoires.
+```[cite: 15]
+
+---
+
+### 5. الأكواد البرمجية الكاملة للتقرير (Scripts Bash et Python complets)
+
+**أ. سكربت Bash (`analyse.sh`):**
+```bash
+#!/bin/bash
+mkdir -p ../results
+python exploration.py
+ls -lh ../results
+import pandas as pd
+import numpy as np
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+# 1. Chargement et exploration
+df = pd.read_csv('../data/qualite_air.csv')
+print(df.head())
+print(df.info())
+print(df.describe())
+
+# 2. Calculs avec NumPy
+pm25 = df['PM25'].to_numpy()
+print("Moyenne:", round(np.mean(pm25), 2))
+print("Min:", np.min(pm25))
+print("Max:", np.max(pm25))
+print("Ecart-type:", round(np.std(pm25, ddof=0), 2))
+
+# 3. Visualisations
+plt.figure()
+sns.histplot(df['PM25'], bins=6)
+plt.title("Distribution des concentrations PM2.5")
+plt.xlabel("PM2.5 (µg/m³)")
+plt.ylabel("Frequence")
+plt.savefig("../results/figure1_histogramme.png", dpi=150)
+
+plt.figure()
+sns.boxplot(x='Station', y='PM25', data=df)
+sns.stripplot(x='Station', y='PM25', data=df, color='black')
+plt.title("Comparaison des PM2.5 par station")
+plt.ylabel("PM2.5 (µg/m³)")
+plt.savefig("../results/figure2_boxplot.png", dpi=150)
+
+plt.figure()
+sns.scatterplot(x='Temperature', y='PM25', hue='Station', data=df)
+plt.title("Temperature et concentration PM2.5")
+plt.xlabel("Temperature (°C)")
+plt.ylabel("PM2.5 (µg/m³)")
+plt.savefig("../results/figure3_scatter.png", dpi=150)
+
+plt.figure()
+sns.regplot(x='Temperature', y='PM25', data=df, ci=None)
+plt.title("Regression lineaire : Temperature et PM2.5")
+plt.xlabel("Temperature (°C)")
+plt.ylabel("PM2.5 (µg/m³)")
+plt.savefig("../results/figure4_regression.png", dpi=150)
